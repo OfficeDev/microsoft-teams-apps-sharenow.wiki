@@ -1,5 +1,3 @@
-## Troubleshooting
-
 ### **Generic possible issues**
 
 **1. App show the error message 'You are not authorized to access this App. Please contact administrator.'**
@@ -52,7 +50,7 @@ Please go to app-insights and check for errors.
 -   Open Logs (Analytics)
 -   Select Time Range & fire the query from different tables like exceptions, customEvent etc. like below:
 
-![AppInsights](/wiki/images/AppInsights.png)
+[[/Images/AppInsights.PNG|App Insights]]
 
 **Didn't find your problem here?**
 
