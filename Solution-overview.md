@@ -1,5 +1,5 @@
-![Solution Overview](/wiki/images/ArchitectureDiagram.png)
-[[/Images/ArchitectureDiagram.png|[Solution overview]]
+
+[[/Images/ArchitectureDiagram.PNG|[Solution overview]]
 
 **Share Now App:** This is a web application built using the [Bot Framework SDK v4 for .NET](https://docs.microsoft.com/en-us/azure/bot-service/bot-service-overview-introduction?view=azure-bot-service-4.0) and [ASP.NET Core 2.1](https://docs.microsoft.com/en-us/aspnet/core/?view=aspnetcore-2.1).
 
