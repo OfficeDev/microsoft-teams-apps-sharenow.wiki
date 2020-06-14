@@ -1,6 +1,4 @@
-The app uses the following data store:
-
- All these resources are created in your Azure subscription. None are hosted directly by Microsoft.
+ All the resources mentioned below are created in your Azure subscription. None are hosted directly by Microsoft.
 
 - **Azure Storage Account**
     - [TeamPostEntity] to store posts created by authors.
