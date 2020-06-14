@@ -14,7 +14,7 @@ Azure bot service is developed using BOT SDK v4. Share Now web app endpoint is r
 
 **Azure table storage**  
 
-Azure table storage is used to store post details and user configuration values. Details are provided in [Data stores](https://github.com/OfficeDev/microsoft-teams-apps-sharenow/wiki/Data-stores.md) section.
+Azure table storage is used to store post details and user configuration values. Details are provided in [Data stores](https://github.com/OfficeDev/microsoft-teams-apps-sharenow/wiki/Data-stores) section.
 
 **Azure search service** 
 
@@ -26,7 +26,7 @@ Recurrence triggered IHostService to hit Table Storage for performing data sync 
 
 **Application Insights** 
 
-Application insights is used for tracking and logging. Details are provided in [Telemetry](https://github.com/OfficeDev/microsoft-teams-apps-sharenow/wiki/Telemetry.md) section.
+Application insights is used for tracking and logging. Details are provided in [Telemetry](https://github.com/OfficeDev/microsoft-teams-apps-sharenow/wiki/Telemetry) section.
 
 **Data stores** 
 
