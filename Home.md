@@ -1,15 +1,15 @@
 ## Share Now App Template
 
 Using the Share Now app in Microsoft Teams, individuals in an organization will be able to add bite-sized information to the content that they want to share with others in the organization. The content can be of the type post, video, blog, podcast etc. but the intent will the same i.e. to introduce your colleagues to the content and share the knowledge with them. Users can also use the app to add posts to their personal list, configure tags to get a more tailored list of content posts & get a weekly/daily digest based on user preferences.
-The app will encourage your peers/colleagues to read or add the shared content to their bucket list and encourage them to post new content and build a healthy competitive environment to learn/read new topics from peers in the team.
+The app will encourage your peers/colleagues to read or add the shared content to their bucket listÂ and encourage them to post new content and build a healthy competitive environment to learn/read new topics from peers in the team.
 
 The app can be used in the following ways:-
-- Discover new content shared by other in the personal tab
-- Search for content posts based on preference like filtering based on tags etc. 
-- If a post looks interesting to you, upvote the content post and add it to you private list to bookmark it for reading later
-- Collaborate using the Messaging extension, share the link to the content posts with your colleagues
-- Install the app in a team and set up your monthly or weekly digest as per your preferences
-- Configure the tab in a team filtered as per relevance
+- Discover new content shared across Organization in the personal tab
+- Search for content posts based on preference such as filtering based on tags, type of content etc.,
+- If a post looks interesting to you, upvote the content post and add it to you private list to bookmark it to read later
+- Collaborate using the Messaging extension, share your favorite reads with your colleagues
+- Install the app in a team and set up your monthly or weekly digest as per your preferences to stay updated on the topics
+- Configure the tab in a Channel filtered based on tags to learn together
 
 [Placeholder to add GIF -  Madhan]
 
