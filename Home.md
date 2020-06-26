@@ -12,6 +12,9 @@ The app can be used in the following ways:-
 - Configure the tab in a Channel filtered based on tags to learn together
 
 [Placeholder to add GIF -  Madhan]
+[[/Images/SN_1.gif|GIF 1]]
+[[/Images/SN_1.gif|GIF 1]]
+[[/Images/SN_1.gif|GIF 1]]
 
 
 - [Solution overview](https://github.com/OfficeDev/microsoft-teams-apps-sharenow/wiki/Solution-Overview)
