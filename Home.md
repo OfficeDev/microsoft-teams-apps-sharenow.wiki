@@ -11,10 +11,13 @@ The app can be used in the following ways:-
 - Install the app in a team and set up your monthly or weekly digest as per your preferences to stay updated on the topics
 - Configure the tab in a Channel filtered based on tags to learn together
 
-[Placeholder to add GIF -  Madhan]
+
 [[/Images/SN_1.gif|GIF 1]]
-[[/Images/SN_1.gif|GIF 1]]
-[[/Images/SN_1.gif|GIF 1]]
+[[/Images/SN_2.gif|GIF 2]]
+[[/Images/SN_3.gif|GIF 3]]
+[[/Images/SN_4.gif|GIF 4]]
+[[/Images/SN_5.gif|GIF 5]]
+[[/Images/SN_6.gif|GIF 6]]
 
 
 - [Solution overview](https://github.com/OfficeDev/microsoft-teams-apps-sharenow/wiki/Solution-Overview)
