@@ -1,21 +1,27 @@
- All the resources mentioned below are created in your Azure subscription. None are hosted directly by Microsoft.
+# Data stores
+
+The app uses the following data store:
+
+  
+
+All these resources are created in your Azure subscription. None are hosted directly by Microsoft.
 
 - **Azure Storage Account**
     - [TeamPostEntity] to store posts created by authors.
     - [TeamPreferenceEntity] to store preference details for different teams to send digest notification Monthly/Weekly.
     - [TeamTagEntity] to store tags information configured for different teams.
     - [UserPrivatePostEntity] to store posts added to user's private list.
-    - [UserTeamMembershipEntity] to store user team membership data for further validating the user's identity.
     - [UserVoteEntity] to store user votes for posts.
 
 ## Storage account tables
 
 **1. TeamPostEntity**
 
+The table has following rows:
 
 |Attribute|Comment |
 |--|--|
-| PartitionKey| Constant value "TeamPostEntity".|
+|PartitionKey| User Id of user who created post.|
 |RowKey| Post Id (GUID) - unique identifier for each created post.| 
 |TimeStamp| Timestamp of actual record insertion (done by Azure).|
 |ContentUrl| URL of the content (article).|
@@ -33,11 +39,12 @@
 
 **2. UserPrivatePostEntity**
 
+The table has following rows:
 
 |Attribute|Comment |
 |--|--|
-|PartitionKey| User Id (GUID) - unique Azure Active Directory id of user.|
-|RowKey|Post Id (GUID) – unique identifier for each created post. | 
+|PartitionKey| User Id (GUID) - Unique Azure Active Directory id of user.|
+|RowKey|Post Id (GUID) – Unique identifier for each created post. | 
 |TimeStamp| Timestamp of actual record insertion (done by Azure).|
 |CreatedByName| Name of user who added the post in his/her private list.|
 |CreatedDate| Date and time when entry is created.|
@@ -45,6 +52,8 @@
 |UserId| User Id (GUID) - unique Azure Active Directory id of user.|
 
 **3. UserVoteEntity**
+
+The table has following rows:
 
 |Attribute|Comment |
 |--|--|
@@ -56,9 +65,11 @@
 
 **4. TeamPreferenceEntity**
 
+The table has following rows:
+
 |Attribute|Comment |
 |--|--|
-|PartitionKey| Constant value 'TeamPreferenceEntity'.|
+|PartitionKey| Team Id for which preference needs to be saved.|
 |RowKey| Channel Id - unique value for each Team where digest preference has configured.| 
 |TimeStamp| Timestamp of actual record insertion (done by Azure).|
 |CreatedDate| Date Time when entry is created by user in UTC format.|
@@ -72,24 +83,15 @@
 
 **5. TeamTagEntity**
 
+The table has following rows:
+
 |Attribute|Comment |
 |--|--|
-|PartitionKey| Constant value 'TeamTagEntity'|
-|RowKey| Unique value for each Team where tags has configured. | 
+|PartitionKey| Team Id for which tags needs to be saved.|
+|RowKey| Azure Active Directory id of user who configured the tags in team. | 
 |TimeStamp|Timestamp of actual record insertion (done by Azure).|
 |CreatedByName| User name who configured tags in team.|
 |CreatedDate| Date and time when entry is created by user in UTC format.| 
 |Tags| Semicolon separated tags selected by user.|
 |TeamId| Unique value for each Team where tags has configured.|
 |UserAadId| Azure Active Directory id of user who configured the tags in team.|
-
-**6. UserTeamMembershipEntity**
-
-|Attribute|Comment |
-|--|--|
-|PartitionKey| Constant value 'UserTeamMembershipEntity'.|
-|RowKey|(GUID) Unique value for each Team where user team membership has configured.| 
-|TimeStamp| Record insertion date and time.|
-|ServiceUrl| Service URL where responses to this activity should be sent.|
-|TeamId| Unique value for each Team where user team membership has configured.|
-|UserAadObjectId| Azure Active Directory id of user.| 
