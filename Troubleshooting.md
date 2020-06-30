@@ -1,10 +1,10 @@
-### **Generic possible issues**
+### **Potential issues**
 
-**1. App show the error message 'You are not authorized to access this App. Please contact administrator.'**
+**1. The app shows the error message 'You are not authorized to access this App. Please contact administrator.'**
 
-- Please verify account you are using in Microsoft Teams is of same tenant.
+- Please verify that the account you are using in Microsoft Teams is of the same tenant.
 
-- Check whether tenant ID mentioned in application settings section of configuration menu for bot app service matches your Tenant ID. Ref: [https://docs.microsoft.com/en-us/azure/app-service/configure-common](https://docs.microsoft.com/en-us/azure/app-service/configure-common)
+- Check whether tenant ID mentioned in the application settings section of the configuration menu for bot app service matches your Tenant ID. Ref: [https://docs.microsoft.com/en-us/azure/app-service/configure-common](https://docs.microsoft.com/en-us/azure/app-service/configure-common)
 
 ![Checking application settings in app service](https://docs.microsoft.com/en-us/azure/app-service/media/configure-common/open-ui.png)
 
@@ -29,13 +29,13 @@ Either register a new Microsoft Azure Active Directory application or delete the
 
 **1. Client app packages restoration failure for first build**
 
-Once repository is cloned and you try to build the solution in Visual Studio, build fails due to multiple NPM packages fails to install.
+Once the repository is cloned and you try to build the solution in Visual Studio, build fails due to multiple NPM packages fails to install.
 
 **Fix:**
 
-If you have cloned using Visual Studio, please retry building solution after closing and re-opening the Visual Studio.
+If you have cloned using Visual Studio, please retry by building the solution after closing and re-opening the Visual Studio.
 
-If you still get errors, navigate to 'ClientApp' folder in project directory using file explorer. Open command prompt at this location and type 'npm install'. This will install app the packages for client app. Once it is done, try rebuild solution from Visual Studio.
+If you still get errors, navigate to the 'ClientApp' folder in the project directory using file explorer. Open a command prompt at this location and type 'npm install'. This will install the app the packages for the client app. Once it is done, try to rebuild the solution from Visual Studio.
 
 ## Problems in bot
 
