@@ -1,6 +1,4 @@
-The app uses the following data store:
-
-  
+The app uses the following datastore:
 
 All these resources are created in your Azure subscription. None are hosted directly by Microsoft.
 
@@ -15,20 +13,20 @@ All these resources are created in your Azure subscription. None are hosted dire
 
 **1. TeamPostEntity**
 
-The table has following rows:
+The table has the following rows:
 
 |Attribute|Comment |
 |--|--|
-|PartitionKey| User Id of user who created post.|
+|PartitionKey| User Id of the user who created post.|
 |RowKey| Post Id (GUID) - unique identifier for each created post.| 
 |TimeStamp| Timestamp of actual record insertion (done by Azure).|
 |ContentUrl| URL of the content (article).   **Max. Length**:400|
-|CreatedByName| Name of author who created the post.|
-|CreatedDate| Date and time when entry is created.| 
+|CreatedByName| Name of the author who created the post.|
+|CreatedDate| Date and time when the entry is created.| 
 |Description| User entered post description value.    **Min. Length**:150   **Max. Length**:300 |
-|IsRemoved| True if post is deleted; act as a soft delete.|
+|IsRemoved| True if the post is deleted; act as a soft delete.|
 |PostId| Post Id (GUID) - unique identifier for each created post (RowKey).|
-|Tags| Semicolon separated tags entered by user.  **Max. of 3 per post with Max. length of 20 chars per tag**| 
+|Tags| Semicolon separated tags entered by the user.  **Max. of 3 per post with Max. length of 20 chars per tag**| 
 |Title| User entered post title value.  **Max. Length**:100|
 |TotalVotes| Total number of likes received for a post by users.|
 |Type| User selected value (type of post) from the dropdown list. For e.g. Yammer post, Community blog, etc.|
@@ -37,7 +35,7 @@ The table has following rows:
 
 **2. UserPrivatePostEntity**
 
-The table has following rows:
+The table has the following rows:
 
 |Attribute|Comment |
 |--|--|
@@ -51,7 +49,7 @@ The table has following rows:
 
 **3. UserVoteEntity**
 
-The table has following rows:
+The table has the following rows:
 
 |Attribute|Comment |
 |--|--|
@@ -63,7 +61,7 @@ The table has following rows:
 
 **4. TeamPreferenceEntity**
 
-The table has following rows:
+The table has the following rows:
 
 |Attribute|Comment |
 |--|--|
