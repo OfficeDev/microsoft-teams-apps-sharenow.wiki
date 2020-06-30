@@ -11,7 +11,7 @@ To begin, you will need:
  - A copy of the Share Now app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-sharenow)
  
 **Step 1: Register Azure Active Directory applications**
- - Open the Azure Active Directory panel in the Azure portal. If you are not in the correct tenant, click Switch directory to switch to the correct tenant. (For instruction on creating a tenant, see Access the portal and create a tenant.)
+ - Open the Azure Active Directory panel in the Azure portal. If you are not in the correct tenant, click "Switch directory" to switch to the correct tenant. (For instruction on creating a tenant, see Access the portal and create a tenant.)
  - Open the App registrations panel.
  - In the App registrations panel, click New registration.
  - Fill in the required fields and create the app registration.
@@ -21,7 +21,7 @@ To begin, you will need:
  - Click Register.
  - Once it is created, Azure displays the Overview page for the app.
 	- Record the Application (client) ID value. You will use this value later as the Client ID when you register your Microsoft Azure Active Directory application with your bot.
-	- Also record the Directory (tenant) ID value. You will also use this to register this application with your bot.
+	- Also, record the Directory (tenant) ID value. You will also use this to register this application with your bot.
 [[/Images/OverviewPage.PNG|Overview page]]
  - In the navigation pane, click Certificates & secrets to create a secret for your application.
  - Under Client secrets, click New client secret.
@@ -39,8 +39,8 @@ You now have an application registered in Microsoft Azure Active Directory.
 	-  Click on configure.
 	[[/Images/Configure.PNG|Configure]]
 
-- On same page select Access tokens and ID tokens in implict grant.
-- Supported account type : Accounts in any organizational directory (Any Azure AD directory - Multitenant)
+- On the same page select Access tokens and ID tokens in implicit grant.
+- Supported account type: Accounts in any organizational directory (Any Azure AD directory - Multitenant)
 	[[/Images/Authentication.PNG|Authentication]]
 - Click Save.
 
@@ -60,7 +60,7 @@ You now have an application registered in Microsoft Azure Active Directory.
 	[[/Images/Client_Application.PNG|Client Application]]
 
 - In the navigation pane, click API permissions to open the API permissions panel. It is a best practice to explicitly set the API permissions for the app.
-	- Click Add a permission to show the Request API permissions pane.
+	- Click Add permission to show the Request API permissions pane.
 	- Select Microsoft APIs and Microsoft Graph.
 	- Choose Delegated permissions and make sure the permissions you need are selected. Share Now bot requires these permissions.
 		- openid
