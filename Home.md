@@ -19,6 +19,8 @@ The app can be used in the following ways:-
 [[/Images/SN_5.gif|GIF 5]]
 [[/Images/SN_6.gif|GIF 6]]
 
+### Known issue:
+The app is currently not supported on iOS devices. We are actively working on fixing the issue and will update the repo as soon as it is available
 
 - [Solution overview](https://github.com/OfficeDev/microsoft-teams-apps-sharenow/wiki/Solution-Overview)
 
