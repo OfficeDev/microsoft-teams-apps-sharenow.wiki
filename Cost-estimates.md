@@ -1,7 +1,7 @@
 ## Assumptions
 
 The estimate below assumes:
--   Tenant has 1 team containing 100 users.
+-   The tenant has 1 team containing 100 users.
 
 ## SKU recommendations
 The recommended SKU for a production environment is:
