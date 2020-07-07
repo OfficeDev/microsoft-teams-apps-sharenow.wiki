@@ -10,7 +10,7 @@ To begin, you will need:
  - Azure search service
  - A copy of the Share Now app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-sharenow)
  
-**Step 1: Register Azure Active Directory applications**
+## Step 1: Register Azure Active Directory applications
  - Open the Azure Active Directory panel in the Azure portal. If you are not in the correct tenant, click "Switch directory" to switch to the correct tenant. (For instruction on creating a tenant, see Access the portal and create a tenant.)
  - Open the App registrations panel.
  - In the App registrations panel, click New registration.
@@ -68,7 +68,7 @@ You now have an application registered in Microsoft Azure Active Directory.
 		- User.Read
 	- Click on 'Grant admin consent' button
 
-**Step 2: Deploy to your Azure subscription**
+## Step 2: Deploy to your Azure subscription
 
  1. Click on the "Deploy to Azure" button below.
 
@@ -111,7 +111,7 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 - BotId - This is the Microsoft Application ID for the Share Now.
 - AppDomain - This is the base domain for the Share Now.
 
-**Step 3: Create the Teams app packages**
+## Step 3: Create the Teams app package
 
 Create Teams app package:
 1. Open the Manifest\manifest.json file in a text editor.
