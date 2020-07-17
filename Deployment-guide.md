@@ -34,10 +34,11 @@ You now have an application registered in Microsoft Azure Active Directory.
 
 - In the navigation pane, click Authentication to set authentication.
 	- Click on Add a platform and select web.
-	[[/Images/Add_Platform.PNG|Add Platform]]simple-end
+		
+		[[https://github.com/OfficeDev/microsoft-teams-apps-growyourskills/wiki/Images/Add_Platform.png|Add Platform]]
 
-	-  Click on configure.
-	[[/Images/Configure.PNG|Configure]]
+	- Set redirect URL: https://{Appname}.azurefd.net/signin-simple-end
+	- Click on configure.
 
 - On the same page select Access tokens and ID tokens in implicit grant.
 - Supported account type: Accounts in any organizational directory (Any Azure AD directory - Multitenant)
