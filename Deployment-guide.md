@@ -118,7 +118,7 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 	
 	[[/Images/Add_Platform.PNG|Add Platform]] 
 
-7.  Add `**Redirect URI:** Enter `%redirectUri%` from the template deployment output for the URL e.g. `https://sharenow-xxxxx.azurewebsites.net/TabAuth/Callback`and select the check boxes "Access tokens" and "ID tokens"and then click "Configure" button and the bottom. 
+7.  Add `**Redirect URI:** Enter `%redirectUri%` from the template deployment output for the URL e.g. `https://sharenow-xxxxx.azurewebsites.net/TabAuth/Callback` and select the check boxes "Access tokens" and "ID tokens"and then click "Configure" button and the bottom. 
    For e.g. 
 
    [[/Images/Configureweb.PNG|Set up authentication for the app]]  
