@@ -1,14 +1,19 @@
 
-## Prerequisites
-
 To begin, you will need:  
  - An Azure subscription where you can create the following kind of resources:
+
  - App service 
+
  - App service plan
+
  - Bot channels registration
+
  - Azure storage account
+
  - Azure search service
+
  - Application Insights
+
  - A copy of the Share Now app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-sharenow/)
  
 ## Step 1: Register Azure AD applications
@@ -21,21 +26,21 @@ Register one Azure AD applications in your tenant's directory: for the bot and t
 
 3. **Name:** The name of your Teams app - if you are following the template for a default deployment, we recommend "Share Now".
 
-4. **Supported account types:** Select "Accounts in any organizational directory"
+4. **Supported account types:** Select "Accounts in any organizational directory (Any Azure AD directory - Multitenant)"
 
 5. Leave the "Redirect URL" field blank.
 
-	[[/Images/RegistrationPage.PNG|Azure AD registration page]]
+	[[/Images/multitenant_registration.PNG|Registration page]]
 
 6. Click on the "Register" button.
 
 7. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
 
-	[[/Images/OverviewPage.PNG|Azure AD registration overview page]]
+	[[/Images/botRegistrationOverview.PNG|Overview page]]
 
 8. On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description for the secret and select Expires as "Never". Click "Add".
 	
-	[[/Images/multitenant_app_secret.PNG|Azure AD secret registration page]]
+	[[/Images/multitenant_app_secret.PNG|Secrets page]] 
 
 9. Once the client secret is created, copy its **Value**, please take a note of the secret as it will be required later.
 
@@ -60,6 +65,8 @@ We recommend that you copy these values into a text file, using an application l
 
  3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
 
+    [[/Images/CustomDeployment.PNG|Deploy to Azure]]
+ 
  4. Select a subscription and resource group.
 	 - We recommend creating a new resource group.
 
@@ -79,7 +86,9 @@ We recommend that you copy these values into a text file, using an application l
 	- **Bot client secret**: The client secret registered in Step 1.
 
 	- **Tenant ID**: The tenant ID registered in Step 1. If your Microsoft Teams tenant is same as Azure subscription tenant, then we would recommend to keep the default values.
-        
+      
+	- **Manifest ID**: The unique identifier which should be same id as used in Share Now Teams app manifest. This is required to provide deep link to Share Now personal tabs.  
+
 Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
 
@@ -87,11 +96,11 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
 > NOTE: If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](https://github.com/OfficeDev/microsoft-teams-apps-sharenow/wiki/Custom-domain-option) first.
 
-8. Agree to the Azure terms and conditions by clicking on the check box "I agree to the terms and conditions stated above" located at the bottom of the page.
+8. Click on "Review+Create" to start the deployment.It will validate the parameters provided in the template .Once the validation is passed,click on create to start the deployment.
 
-9. Click on "Purchase" to start the deployment.
+   [[/Images/Validationpassed.PNG|Deploy to Azure]]
 
-10. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 20 minutes for the deployment to finish.
+9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 20 minutes for the deployment to finish.
 
 ## Step 3: Set up authentication for the app
 
@@ -106,28 +115,28 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 5. Select 'Accounts in any organizational directory (Any Azure AD directory - Multitenant)' under Supported account types and click "+Add a platform".
 
 6. On the flyout menu, Select "Web"
-	[[/Images/Add_Platform.PNG|Add platform page]] 
+	
+	[[/Images/Add_Platform.PNG|Add Platform]] 
 
-7. Add `https://[baseresourcename].azurefd.net/signin-simple-end` under Redirect URLs and click Configure button. For e.g.
+7.  Add `**Redirect URI:** Enter `%redirectUri%` from the template deployment output for the URL e.g. `https://sharenow-xxxxx.azurewebsites.net/TabAuth/Callback`and select the check boxes "Access tokens" and "ID tokens"and then click "Configure" button and the bottom. 
+   For e.g. 
 
-	[[/Images/RedirectUrlConfiguration.PNG|Redirect URL page]] 
+   [[/Images/Configureweb.PNG|Set up authentication for the app]]  
 
-8. Once the flyout menu close, scroll bottom to section 'Implicit Grant' and select check boxes "Access tokens" and "ID tokens" and click "Save" at the top bar.
-	[[/Images/ImplicitGrant.PNG|Implicit grant permission in Azure AD registrtion page]]
+8. Under left menu, select **Expose an API** under **Manage**.
+	
+	[[/Images/Expose_API.PNG|Add Platform]]  
 
-9. Under left menu, select **Expose an API** under **Manage**.
-	[[/Images/Expose_API.PNG|Expose an API registration page]] 
-
-10. Select the **Set** link to generate the Application ID URI in the form of `api://{BotID}`. Insert your fully qualified domain name (with a forward slash "/" appended to the end) between the double forward slashes and the GUID. The entire ID should have the form of: `api://fully-qualified-domain-name.com/{BotID}`
+9. Select the **Set** link to generate the Application ID URI in the form of `api://{BotID}`. Insert your fully qualified domain name (with a forward slash "/" appended to the end) between the double forward slashes and the GUID. The entire ID should have the form of: `api://fully-qualified-domain-name.com/{BotID}`
 
 	- for e.g.: `api://subdomain.example.com/c6c1f32b-5e55-4997-881a-753cc1d563b7`.
 
 
-11. Select the **Add a scope** button. In the panel that opens, enter `access_as_user` as the **Scope name**.
+10. Select the **Add a scope** button. In the panel that opens, enter `access_as_user` as the **Scope name**.
 
-12. Set Who can consent? to "Admins and users"
+11. Set Who can consent? to "Admins and users"
 
-13. Fill in the fields for configuring the admin and user consent prompts with values that are appropriate for the `access_as_user` scope. Suggestions:
+12. Fill in the fields for configuring the admin and user consent prompts with values that are appropriate for the `access_as_user` scope. Suggestions:
 
 	- **Admin consent display name:** Share Now
 	- **Admin consent description:** Allows Teams to call the app’s web APIs as the current user.
@@ -135,18 +144,18 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 	- **User consent description:** Enable Teams to call this app’s APIs with the same rights that you have.
 
 
-14. Ensure that **State** is set to **Enabled**
+13. Ensure that **State** is set to **Enabled**
 
-15. Select **Add scope**
+14. Select **Add scope**
 
 	- Note: The domain part of the **Scope name** displayed just below the text field should automatically match the **Application ID** URI set in the previous step, with `/access_as_user` appended to the end; for example:
 		- `api://subdomain.example.com/c6c1f32b-5e55-4997-881a-753cc1d563b7/access_as_user`
 
-16. In the same page in below section **Authorized client applications**, you identify the applications that you want to authorize to your app’s web application. Each of the following IDs needs to be entered. Click "+Add a client application" and copy-paste the below id and select checkbox "Authorized scopes". Repeat the step for second GUID.
+15. In the same page in below section **Authorized client applications**, you identify the applications that you want to authorize to your app’s web application. Each of the following IDs needs to be entered. Click "+Add a client application" and copy-paste the below id and select checkbox "Authorized scopes". Repeat the step for second GUID.
 	- `1fec8e78-bce4-4aaf-ab1b-5451cc387264` (Teams mobile/desktop application)
 	- `5e3ce6c0-2b1f-4285-8d4b-75ee78787346` (Teams web application)
 
-17. Under left menu, navigate to **API Permissions**, and make sure to add the follow permissions of Microsoft Graph API > Delegated permissions:
+16. Under left menu, navigate to **API Permissions**, and make sure to add the follow permissions of Microsoft Graph API > Delegated permissions:
 	- User.Read (enabled by default)
 	- offline_access
 	- openid
@@ -159,6 +168,7 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 This step covers the Teams application package creation for teams scope and make it ready to install in Teams.
 
 1. Open the `Manifest\manifest.json` file in a text editor.
+
 2. Change the placeholder fields in `developer` section of the manifest to values appropriate for your organization.
 	- `<company name>` ([What's this?](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer))
 
@@ -178,13 +188,15 @@ This step covers the Teams application package creation for teams scope and make
 
 > Note : please make sure to not add https:// in valid domains.
 
-6. In the "webApplicationInfo" section, replace the `<botId>` with Bot Client ID of the app created in Step 1. Also replace `<ApplicationIdURI>` with following Application URI appended with bot client id. This will be as follows for example `api://contoso-sharenow.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab` where contoso-sharenow is the base resource URL used under valid domains and configurable tabs and 19c1102a-fffe-46c4-9a85-016bec13e0ab is the bot client id.
+6. In the "webApplicationInfo" section, replace the `<botId>` with Bot Client ID of the app created in Step 1. 
 
-7. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
+7. Replace `<ApplicationIdURI>` with the Application ID URI value of your registered app. This will have a value in a format similar to `api://<<applicationurl>>/<<botId>>`. For example -  `api://contoso-sharenow.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab` where contoso-sharenow is the base resource URL used under valid domains and configurable tabs and 19c1102a-fffe-46c4-9a85-016bec13e0ab is the bot client id.
+
+8. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
 
 	- Make sure that the 3 files are the top level of the ZIP package, with no nested folders.
 
-	[[/Images/manifest.PNG|Manifest packages in file explorer]] 
+	[[/Images/manifest.PNG|Manifest folder]] 
 
 ## Step 5: Run the apps in Microsoft Teams
 
